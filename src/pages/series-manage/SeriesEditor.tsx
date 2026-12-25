@@ -25,6 +25,7 @@ import {
   Typography,
 } from 'antd';
 import { useEffect, useRef, useState } from 'react';
+import { previewUrl } from '@/components/PreviewImage';
 import { api, RequestError } from '@/utils/api';
 import { moveItem, sameOrder } from './order';
 import styles from './style.less';
@@ -406,7 +407,7 @@ export default function SeriesEditor({
                 <Avatar
                   shape="square"
                   className={styles.cover}
-                  src={coverUrl(post.cover)}
+                  src={previewUrl(coverUrl(post.cover), 100)}
                   icon={<BookOutlined />}
                 />
               )}
