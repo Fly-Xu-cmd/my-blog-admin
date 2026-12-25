@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from 'react';
 import { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { uploadImage as uploadAuthenticatedImage } from '@/utils/api';
+import { previewComponents } from '../PreviewImage';
 
 export default function MarkdownEditor(props: {
   value?: string;
@@ -94,6 +95,7 @@ export default function MarkdownEditor(props: {
         height={height}
         preview="live"
         previewOptions={{
+          components: previewComponents,
           remarkPlugins: [remarkGfm],
           skipHtml: false,
           urlTransform: defaultUrlTransform,

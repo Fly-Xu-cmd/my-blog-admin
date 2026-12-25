@@ -17,6 +17,7 @@ import {
 } from 'antd';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { MarkdownEditor, SummaryInput, TitleInput } from '@/components';
+import { PreviewImage } from '@/components/PreviewImage';
 import { useWritingDraft } from '@/components/WritingDraft';
 import WritingGuard from '@/components/WritingGuard';
 import { addPost, getCategories, getTags } from '@/services/nextjs/index';
@@ -357,7 +358,9 @@ const NewPost: React.FC = () => {
                       onChange={handleChange}
                     >
                       {imageUrl ? (
-                        <img
+                        <PreviewImage
+                          key={imageUrl}
+                          cover
                           draggable={false}
                           src={resolveImageUrl(imageUrl)}
                           alt="cover"
