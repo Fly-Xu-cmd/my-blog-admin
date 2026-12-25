@@ -1,5 +1,23 @@
 # 博客管理后台
 
+[若木的小世界](https://xylxf.xyz) 的内容管理后台，与前台仓库 [my-blog-front](https://github.com/Fly-Xu-cmd/my-blog-front) 配对使用。
+
+## 技术栈
+
+- Umi Max / React 18 / Ant Design
+- pnpm 管理依赖，CI 自动部署，合并 main 后自动发布
+
+## 功能一览
+
+- 文章、笔记、动态的编辑、预览、发布 / 隐藏 / 删除
+- 分类、标签、系列管理，系列支持完整文章顺序重排
+- 封面与编辑器图片上传（七牛云）
+- 登录鉴权与权限提示，写请求带幂等键防重复提交
+
+---
+
+以下为开发与部署文档。
+
 Umi Max / React 18 / Ant Design。后台与前台 API 在独立仓库；两仓使用 pnpm 12.3.4，各自保留 pnpm-lock.yaml，CI 和部署使用 Node 24。
 
 ```sh
