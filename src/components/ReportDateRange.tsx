@@ -1,9 +1,10 @@
 import { DatePicker, Segmented, Typography } from 'antd';
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-import { useState } from 'react';
+import utc from 'dayjs/plugin/utc';
+import { type ReactNode, useState } from 'react';
 import styles from './ReportDateRange.module.css';
+
 dayjs.extend(utc);
 dayjs.extend(timezone);
 export type ReportDates = { start: string; end: string };
@@ -18,21 +19,27 @@ export function recentDates(days: number): ReportDates {
 export default function ReportDateRange({
   value,
   onChange,
+  action,
 }: {
   value: ReportDates;
   onChange: (value: ReportDates) => void;
+  action?: ReactNode;
 }) {
   const presets = [
     { label: '近 7 天', getDates: () => recentDates(7) },
-    { label: '本周', getDates: () => recentDates((today().day() + 6) % 7 + 1) },
+    {
+      label: '本周',
+      getDates: () => recentDates(((today().day() + 6) % 7) + 1),
+    },
     { label: '近 30 天', getDates: () => recentDates(30) },
     { label: '本月', getDates: () => recentDates(today().date()) },
   ];
-  const [selected, setSelected] = useState(() =>
-    presets.find(({ getDates }) => {
-      const dates = getDates();
-      return dates.start === value.start && dates.end === value.end;
-    })?.label ?? '',
+  const [selected, setSelected] = useState(
+    () =>
+      presets.find(({ getDates }) => {
+        const dates = getDates();
+        return dates.start === value.start && dates.end === value.end;
+      })?.label ?? '',
   );
   return (
     <div className={styles.controls}>
@@ -49,7 +56,7 @@ export default function ReportDateRange({
           }
         }}
       />
-      <div>
+      <div className={action ? styles.rangeWithAction : undefined}>
         <DatePicker.RangePicker
           aria-label="统计日期范围"
           popupClassName={styles.popup}
@@ -78,6 +85,7 @@ export default function ReportDateRange({
             }
           }}
         />
+        {action}
         <Typography.Text
           type="secondary"
           style={{ display: 'block', fontSize: 12, marginTop: 4 }}

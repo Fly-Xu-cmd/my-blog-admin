@@ -14,8 +14,9 @@ import {
   Typography,
 } from 'antd';
 import { useEffect, useState } from 'react';
-import { getAnalyticsStats, type AnalyticsStats } from '@/services/nextjs';
 import ReportDateRange, { recentDates } from '@/components/ReportDateRange';
+import { type AnalyticsStats, getAnalyticsStats } from '@/services/nextjs';
+
 const eventNames: Record<string, string> = {
   search: '搜索请求',
   search_empty: '无结果搜索',
@@ -70,12 +71,15 @@ export default function Analysis() {
       title="数据分析"
       subTitle="了解读者从哪里来、看了什么，以及阅读入口是否有效"
       extra={
-        <Space wrap>
-          <ReportDateRange value={dates} onChange={setDates} />
-          <Button onClick={() => setReload((n) => n + 1)} loading={loading}>
-            刷新
-          </Button>
-        </Space>
+        <ReportDateRange
+          value={dates}
+          onChange={setDates}
+          action={
+            <Button onClick={() => setReload((n) => n + 1)} loading={loading}>
+              刷新
+            </Button>
+          }
+        />
       }
     >
       {failed && (
