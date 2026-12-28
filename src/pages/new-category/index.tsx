@@ -1,6 +1,17 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Button, Card, Col, Flex, Input, Modal, Row, Tag, Typography } from 'antd';
+import {
+  App,
+  Button,
+  Card,
+  Col,
+  Flex,
+  Input,
+  Modal,
+  Row,
+  Tag,
+  Typography,
+} from 'antd';
 import { useEffect, useState } from 'react';
 import {
   addCategory,
@@ -26,7 +37,10 @@ const NewCategory: React.FC = () => {
 
   const [tags, setTags] = useState<API.Tag[]>([]);
   const [categories, setCategories] = useState<API.Category[]>([]);
-  const [draft, setDraft] = useState('');
+  const [drafts, setDrafts] = useState<Record<Kind, string>>({
+    category: '',
+    tag: '',
+  });
   const [editing, setEditing] = useState<EditState | null>(null);
   const [renameValue, setRenameValue] = useState('');
 
@@ -47,6 +61,7 @@ const NewCategory: React.FC = () => {
     kind === 'category' ? deleteCategory({ name }) : deleteTag({ name });
 
   const handleAdd = (kind: Kind) => {
+    const draft = drafts[kind];
     const name = draft.trim();
     if (!name) {
       message.warning('请输入名称');
@@ -60,7 +75,9 @@ const NewCategory: React.FC = () => {
         } else {
           setTags((prev) => [...prev, { id: res.data?.id || 0, name }]);
         }
-        setDraft('');
+        setDrafts((prev) =>
+          prev[kind] === draft ? { ...prev, [kind]: '' } : prev,
+        );
       } else {
         message.error(res.message || '新增失败');
       }
@@ -138,7 +155,9 @@ const NewCategory: React.FC = () => {
     >
       <Flex gap={8} wrap>
         {items.length === 0 && (
-          <Typography.Text type="secondary">暂无{title}，添加一个吧</Typography.Text>
+          <Typography.Text type="secondary">
+            暂无{title}，添加一个吧
+          </Typography.Text>
         )}
         {items.map((item) => (
           <Tag
@@ -164,12 +183,19 @@ const NewCategory: React.FC = () => {
       <Flex gap={8} style={{ marginTop: 16 }}>
         <Input
           placeholder={`输入${title}名称，回车确认`}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          value={drafts[kind]}
+          onChange={(e) => {
+            const value = e.target.value;
+            setDrafts((prev) => ({ ...prev, [kind]: value }));
+          }}
           onPressEnter={() => handleAdd(kind)}
           allowClear
         />
-        <Button type="primary" icon={<PlusOutlined />} onClick={() => handleAdd(kind)}>
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={() => handleAdd(kind)}
+        >
           添加
         </Button>
       </Flex>
